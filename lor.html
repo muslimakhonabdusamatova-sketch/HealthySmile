@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Buloqboshi LOR</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+}
+
+#map{
+height:100vh;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2 style="text-align:center">Buloqboshi LOR shifoxonalari</h2>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([40.561,72.497],13);
+
+var normal = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png');
+var satellite = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+  maxZoom:20,
+  subdomains:['mt0','mt1','mt2','mt3']
+});
+normal.addTo(map);
+
+var baseMaps = {
+  "Oddiy xarita": normal,
+  "Yer ko'rinishi": satellite
+};
+L.control.layers(baseMaps).addTo(map);
+
+
+
+var klinikalar = [
+
+{
+
+    name:"Buloqboshi LOR",
+    lat:40.62907,
+    lng:72.50212,
+    queue:3
+}
+
+];
+
+klinikalar.forEach(function(k){
+
+var marker = L.marker([k.lat,k.lng]).addTo(map);
+
+marker.bindPopup(
+"<b>"+k.name+"</b><br>"+
+"Navbat: "+k.queue+"<br>"+
+"<button onclick='alert(\"Navbatga yozildingiz\")'>Online navbat</button>"
+);
+
+});
+
+</script>
+
+</body>
+</html>
